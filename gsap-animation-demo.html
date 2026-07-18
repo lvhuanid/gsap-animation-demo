@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAP 简单动画演示</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      max-width: 1200px;
+    }
+    .box {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: box-shadow 0.3s ease;
+    }
+    .box:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+    .box-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .box-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .box-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .box-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .box-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .box-6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+    .title {
+      color: white;
+      font-size: 28px;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .controls {
+      margin-top: 40px;
+      display: flex;
+      gap: 15px;
+    }
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1 class="title">GSAP 动画演示</h1>
+  
+  <div class="container" id="boxesContainer">
+    <div class="box box-1">移动 + 旋转</div>
+    <div class="box box-2">缩放 + 淡入</div>
+    <div class="box box-3">弹性效果</div>
+    <div class="box box-4">交错动画</div>
+    <div class="box box-5">摇摆效果</div>
+    <div class="box box-6">脉冲效果</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-primary" onclick="playAllAnimations()">播放全部动画</button>
+    <button class="btn btn-secondary" onclick="resetBoxes()">重置</button>
+    <button class="btn btn-danger" onclick="killAllAnimations()">停止动画</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    const boxes = document.querySelectorAll('.box');
+
+    function playAllAnimations() {
+      gsap.defaults({ duration: 0.8, ease: "power2.out" });
+
+      gsap.to('.box-1', {
+        x: 100,
+        rotation: 360,
+        repeat: -1,
+        yoyo: true,
+        duration: 2
+      });
+
+      gsap.from('.box-2', {
+        scale: 0,
+        autoAlpha: 0,
+        repeat: -1,
+        yoyo: true,
+        duration: 1.2
+      });
+
+      gsap.to('.box-3', {
+        y: -50,
+        ease: "elastic.out(1, 0.3)",
+        repeat: -1,
+        yoyo: true,
+        duration: 1.5
+      });
+
+      gsap.to('.box-4', {
+        x: 80,
+        y: -30,
+        stagger: 0.2,
+        repeat: -1,
+        yoyo: true,
+        duration: 1
+      });
+
+      gsap.to('.box-5', {
+        rotation: 15,
+        transformOrigin: "center bottom",
+        repeat: -1,
+        yoyo: true,
+        duration: 0.5,
+        ease: "sine.inOut"
+      });
+
+      gsap.to('.box-6', {
+        scale: 1.2,
+        autoAlpha: 0.7,
+        repeat: -1,
+        yoyo: true,
+        duration: 0.6,
+        ease: "power1.inOut"
+      });
+    }
+
+    function resetBoxes() {
+      gsap.set(boxes, {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scale: 1,
+        autoAlpha: 1
+      });
+    }
+
+    function killAllAnimations() {
+      gsap.killTweensOf(boxes);
+      resetBoxes();
+    }
+
+    boxes.forEach((box, index) => {
+      box.addEventListener('mouseenter', () => {
+        gsap.to(box, {
+          scale: 1.1,
+          duration: 0.3,
+          ease: "power2.out"
+        });
+      });
+
+      box.addEventListener('mouseleave', () => {
+        gsap.to(box, {
+          scale: 1,
+          duration: 0.3,
+          ease: "power2.out"
+        });
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      gsap.from(boxes, {
+        autoAlpha: 0,
+        y: 50,
+        stagger: 0.1,
+        duration: 0.6,
+        ease: "power2.out"
+      });
+    });
+  </script>
+</body>
+</html>
